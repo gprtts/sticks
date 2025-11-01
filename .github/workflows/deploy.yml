@@ -1,0 +1,26 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.VPS_IP }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd ~/sticker-bot
+            git pull origin main || git clone ${{ github.repository }} .
+            echo "BOT_TOKEN=${{ secrets.BOT_TOKEN }}" > .env
+            docker build -t sticker-bot .
+            docker stop sticker-bot-container || true
+            docker rm sticker-bot-container || true
+            docker run -d --name sticker-bot-container --restart unless-stopped sticker-bot

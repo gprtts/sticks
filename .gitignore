@@ -1,0 +1,23 @@
+# Виртуальное окружение
+venv/
+env/
+.venv/
+
+# Токен бота
+.env
+
+# Python кэш
+__pycache__/
+*.pyc
+*.pyo
+
+# Логи
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# ОС
+Thumbs.db
+.DS_Store
