@@ -3,21 +3,13 @@ venv/
 env/
 .venv/
 
-# Токен бота
+# Токен
 .env
 
-# Python кэш
+# Python
 __pycache__/
 *.pyc
-*.pyo
-
-# Логи
-*.log
 
 # IDE
 .idea/
 .vscode/
-
-# ОС
-Thumbs.db
-.DS_Store
